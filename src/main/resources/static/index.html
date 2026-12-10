@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101522">
+  <meta name="description" content="Learn SQL by writing queries against a realistic sample company database.">
+  <title>QueryCraft — learn SQL by doing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-symbol"><b></b><b></b><b></b></span><span>query<span>craft</span></span></a>
+      <div class="sidebar-kicker">YOUR LEARNING PATH</div>
+      <div class="progress-card"><div class="progress-ring" id="progressRing"><span><strong id="solvedCount">0</strong><small>/ 9</small></span></div><div><strong>SQL foundations</strong><small id="progressLabel">Your first query is waiting</small></div></div>
+      <div class="lesson-search"><span>⌕</span><input id="lessonSearch" placeholder="Find a lesson" aria-label="Find a lesson"><kbd>/</kbd></div>
+      <nav id="lessonList" class="lesson-list" aria-label="SQL lessons"></nav>
+      <div class="sidebar-bottom"><span class="dataset-mark">DB</span><div><strong>Acme Studio</strong><small>Company dataset · 4 tables</small></div><span class="online-dot"></span></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div class="breadcrumb"><span>Learning path</span><b>/</b><strong id="crumbTitle">Meet the team</strong></div><div class="top-right"><span class="local-pill"><i></i> LOCAL SANDBOX</span><button id="schemaToggle" class="schema-toggle"><span>▤</span> Schema</button></div></header>
+      <div class="workspace">
+        <section class="lesson-pane">
+          <div class="lesson-meta"><span id="trackBadge" class="track-badge">FOUNDATIONS</span><span id="difficultyBadge" class="difficulty-badge">STARTER</span><span class="time-estimate">◷ <span id="timeEstimate">5 min</span></span></div>
+          <h1 id="challengeTitle">Meet the team</h1><p id="challengeDescription" class="challenge-description"></p>
+          <div class="concept-card"><span class="concept-icon">✳</span><div><small>YOU’LL PRACTICE</small><strong id="conceptLabel">SELECT · ORDER BY</strong></div><span class="concept-arrow">↗</span></div>
+          <div class="task-heading"><span class="task-number">01</span><div><small>THE CHALLENGE</small><h2>Write a query</h2></div></div>
+          <div class="challenge-copy" id="challengeCopy"></div>
+          <div class="hint-box"><div class="hint-top"><span>✦ A SMALL HINT</span><button id="hintButton" aria-expanded="false">Show hint <b>⌄</b></button></div><p id="hintText" class="hidden"></p></div>
+          <div class="dataset-note"><span>ⓘ</span><p>Use the <strong>Schema</strong> panel to explore Acme Studio’s sample tables. Every query runs on a read-only copy.</p></div>
+        </section>
+
+        <section class="editor-pane" aria-label="SQL workspace">
+          <div class="editor-header"><div class="editor-tabs"><span class="sql-file-icon">SQL</span><strong>query.sql</strong><span class="unsaved-dot"></span></div><button id="resetButton" class="reset-button">↺ <span>Reset</span></button></div>
+          <div class="editor-subhead"><span><i class="status-dot"></i> SQL EDITOR</span><span class="editor-shortcut">CTRL <b>+</b> ENTER TO RUN</span></div>
+          <div class="code-area"><div class="line-numbers" id="lineNumbers">1<br>2<br>3<br>4<br>5<br>6<br>7</div><textarea id="sqlEditor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="SQL query editor"></textarea></div>
+          <div class="editor-toolbar"><span><span class="dialect-dot"></span> H2 · PostgreSQL-like SQL</span><button id="runButton" class="run-button"><span>▶</span> Run query <kbd>Ctrl ↵</kbd></button></div>
+          <section class="results-section"><div class="results-heading"><div><span class="results-icon">▦</span><strong>Results</strong><span id="resultCount" class="result-count">Waiting for a query</span></div><button id="copyButton" class="copy-button" disabled>▢ Copy results</button></div><div id="resultMessage" class="result-message idle"><span class="message-mark">•</span><span>Write a query, then run it to see your results here.</span></div><div id="resultsTable" class="results-table hidden"></div></section>
+          <div class="challenge-footer"><span id="feedbackText">Ready when you are.</span><button id="nextButton" class="next-button" disabled>Next challenge <span>→</span></button></div>
+        </section>
+      </div>
+      <aside id="schemaDrawer" class="schema-drawer hidden"><div class="drawer-head"><div><small>ACME STUDIO</small><h2>Database schema</h2></div><button id="closeSchema" aria-label="Close schema">×</button></div><p class="drawer-intro">A small fictional team dataset to practice real SQL relationships.</p><div id="schemaTables" class="schema-tables"></div><div class="drawer-foot">Rows are fictional and reset when the app restarts.</div></aside>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
